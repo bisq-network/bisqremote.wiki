@@ -2,7 +2,8 @@
 
 ## Introduction
 Bisq users with an open trade need to keep Bisq running on their computer, but might be afk.
-This Bisq proposal aims at providing a iOS and Android App that can receive notifications from the Bisq desktop app. The mobile Apps are not designed to ever evolve into a full Bisq node, but should rather serve as a remote control to the user's one Bisq node, which runs on his own computer.
+This Bisq proposal aims at providing a iOS and Android App that can receive notifications from the Bisq desktop app. In the first version, the mobile iOA and Android Apps only receive notifications. In a later version the mobile apps might also remotely control the users' Bisq desktop app.
+The first version uses push notifications that do not require that the mobile is running.
 
 ## Architecture
 ![#](https://placehold.it/15/FFA500/000000?text=+) Note: Version 1 only supports iOS and Android Push Notification Service. The architecture needs to be revised for version 2 (notifications over Tor).
@@ -38,31 +39,32 @@ Example:
 ## Signal flow - Notification
 <img width="606" alt="notification" src="https://user-images.githubusercontent.com/5642225/42054984-2189670e-7b16-11e8-98b2-a1b4e1a23fdb.png">
 
-*Figure 3: signal from during usage - sending a notification from the desktop app to the phone ([modify image](https://docs.google.com/document/d/1sjTf_mmy9xm25ATLRe5wajAOY4d0n-OpqzQvdviyO8o))*
+*Figure 3: Signal flow during usage: a notification is sent from the desktop app to the phone ([modify image](https://docs.google.com/document/d/1sjTf_mmy9xm25ATLRe5wajAOY4d0n-OpqzQvdviyO8o))*
 
 Steps:
 1. The Bisq desktop app sends a notification to the Bisq notification node. The notification consists of the notification token and the encrypted message. (**Tor**)
-1. The Bisq notification node forwards the encrypted message to the Apple or Google Push Notification Service using the Notification token. The message is encrypted with the symmetric key. (**HTTP**)
-1. The Apple/Google Push Notification service sends the encrypted message to the iOS/Android device. (**HTTP**)
+1. The Bisq notification node forwards the encrypted message to the Apple or Google Push Notification Service using the Notification token. (**HTTP**)
+1. The Apple/Google Push Notification service sends the notification to the iOS/Android device. (**HTTP**)
 1. The phone notifies the user of a new Bisq message without displaying the content of the message.
-1. When the user opens the mobile Bisq remote App, it displays the decrypted message.
+1. When the user opens the mobile Bisq remote App, it displays the decrypted notification payload.
 
 ## Apple Push Notification Service 
 The [Apple Push Notification Service](https://developer.apple.com/notifications/) has the advantage that the notifications reach the iOS device even if the Bisq remote App is not currently running. This convenience comes at the price that Apple knows when Bisq related notification are sent to the Bisq user. However, since the notifications are encrypted, Apple does not know the content of the message. The maximum notification payload size is 4 kilobytes (HTTP/2 API).
-In version 2, alternative notification mechanisms are planned, which do not involve Apple services.
 
 ## Google Push Notification Service
 We use firebase.google.com
 
 ## Bisq notification node
 The Bisq notification node acts as a proxy. This has the benefit that the Apple/Google certificate which is required to forward notifications to the Push Notification Service is not public. This makes it difficult to spam the Bisq notification node with the aim to have Apple or Google block Bisq notifications.  
-The Bisq notification node will be based on two components
-1. A [provider server](https://developer.apple.com/documentation/usernotifications/setting_up_a_remote_notification_server) for the Apple Push Notification service (APNs)
-1. P2P network layer that allows to communicate to the Bisq nodes over Tor.
-1. Depending on the implementation details, a [Apple APNs authentication token signing key](https://developer.apple.com/documentation/usernotifications/setting_up_a_remote_notification_server/establishing_a_token_based_connection_to_apns) or a [provider certificate](https://developer.apple.com/documentation/usernotifications/setting_up_a_remote_notification_server/establishing_a_certificate_based_connection_to_apns) from Apple. Both are linked to the paid iOS developer account that is used to upload the Bisq remote App into the Apple App store.
+The Bisq notification node will be based on three components
+1. A Server for the [Apple](https://developer.apple.com/documentation/usernotifications/setting_up_a_remote_notification_server) or Google Push Notification service.
+1. A P2P network layer that allows to communicate to the Bisq nodes over Tor.
+1. An [Apple](https://developer.apple.com/documentation/usernotifications/setting_up_a_remote_notification_server/establishing_a_token_based_connection_to_apns) or Google Certificate. Both are linked to a paid developer account.
 
 ## Cryptography
-I use the 128 bit AES/CBC/PKCS5Padding symmetric encryption algorithm. A fresh 16-character Initialization Vector will be created for each notification. This Initialization Vector will be attached to the notification.
+We use the 128 bit AES/CBC/PKCS5Padding symmetric encryption algorithm. A fresh 16-character Initialization Vector is created for each notification. This Initialization Vector is be attached to the notification.
+
+## Payload
 
 ## Message Format (JSON)
 Proposal:
