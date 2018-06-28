@@ -99,23 +99,8 @@ M4SJNvEbJ0qt3L/smCNv3GgihNUz
 ## Notification parameter
 The mobile App should be able to configure if the notifications use sound or not.
 
-Proposal:
-```
-{
-  "aps" : {
-    "alert" : "Bisq Notification",
-    "sound" : "default",
-    "bisqNotification" : {
-      "comment" : "no comment",
-      "notificationType" : "TRADE_ACCEPTED",
-      "timestampEvent" : "2018-06-13 11:50:06",
-      "version" : 1
-    }
-  }
-}
-```
 
-List of valid Message objects:
+## List of valid values for the field notificationType:
 Namer | Text displayed in the Bisq remote App
 ------------ | -------------
 OFFER_ACCEPTED | Your offer has been accepted on May 27 at 18:32
