@@ -71,8 +71,8 @@ The Bisq notification node will be based on three components
 ## Cryptography
 We use the 128 bit AES/CBC/PKCS5Padding symmetric encryption algorithm. A fresh 16-character Initialization Vector is created for each notification. This Initialization Vector is be attached to the notification.
 
-## Payload
-The payload contains a JSON string the describes the following object (in pseudo-code):
+## Notification Payload
+The notification payload contains an encrypted JSON string the describes the following object (in pseudo-code):
 ```
 class BisqNotificationObject {  
     String timestampEvent  
@@ -108,29 +108,22 @@ The mobile App should be able to configure if the notifications use sound or not
 ## List of valid values for the field notificationType:
 Namer | Text displayed in the Bisq remote App
 ------------ | -------------
-OFFER_ACCEPTED | Your offer has been accepted on May 27 at 18:32
-Amount: 300 Euro
+OFFER_ACCEPTED | Your offer has been accepted on May 27 at 18:32 Amount: 300 Euro
 TRADE_COMPLETE | Your trade has been completed on May 27 at 18:32
 TRADE_ACCEPTED | ...
 
 ## Open Source and replicating the functionality
-The code can be found [here](https://github.com/joachimneumann/bisqremote).
-
-[Screenshots and current design](https://github.com/joachimneumann/bisqremote/issues/1)
-
-The mobile App and the Bisq notification node are open source, preferably using [AGPL](https://en.wikipedia.org/wiki/GNU_Affero_General_Public_License).
-A user that wants to compile and run the mobile Bisq remote App himself and receive notifications, would also need to set up a new Bisq notification node that uses his Apple certificate. He can then point the Bisq desktop App to his own Bisq notification node and receive iOS notifications on his Bisq remote app.
-
+The two mobile Apps and the Bisq notification node are open source, using the [AGPL license](https://en.wikipedia.org/wiki/GNU_Affero_General_Public_License).
+A user that wants to compile and run the mobile Apps himself and receive notifications, would need to set up hos own Bisq notification node, because he needs the certifications files from Apple / Google.
 
 ## Roadmap 
 ### Version 1
-* simple Notifications using the iOS notification service
-* Optional passcode protection of the mobile App
+* Simple Notifications using the Push notifications
+* Encrypted notification payload
+* Android and iOS Apps
 * Iterations on User Experience and Graphic Design
 * Testing
 ### Version 2
-* Android App with the same functionality
-* Optional notification without Apple Servers (requires the app to run in background). The user can select iOS notification (better user experience, but less privacy) or a proprietary notification mechanism (WebSockets, WhatsApp 3rd party, data pull, ???)
-* Additional notifications from Bisq to the mobile App
+* Support for Tor data exchange
 * Notifications from the mobile App to Bisq (“the fiat money has arrived on my account, the trade can be finalised”)
 * Price alerts for attractive offers
