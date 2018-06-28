@@ -65,8 +65,31 @@ The Bisq notification node will be based on three components
 We use the 128 bit AES/CBC/PKCS5Padding symmetric encryption algorithm. A fresh 16-character Initialization Vector is created for each notification. This Initialization Vector is be attached to the notification.
 
 ## Payload
+The payload consists of three parts:
+1. A magic (BisqMessageiOS or BisqMessageAndroid)
+1. The 16-character Initialization Vector used in the encryption
+1. the encrypted message
 
-## Message Format (JSON)
+The encrypted message encodes a JSON string the describes the following object (in pseudo-code):
+`class BisqNotificationObject {
+    String timestampEvent
+    String transactionID
+    String title
+    String message
+    String notificationType
+    String actionRequired
+    int version
+}`
+
+Example of the payload:
+`BisqMessageiOS|906aabd2d32f40d0|0msuhNaWOSpIxL4/64kS8qjTc+tqmZ1wH9HLtfAUc4xNOZRVFAPXJQ9gNoSfyZHN4oGbaefnjj6y
+m730d8hxkKXQB9F9vfmbtZk91Qr8R+Qgu4AwzXMD39APacIIUXbsLnej0B461DQLcFnJA7kIhitE
+Zov991Mhjo4CEnuA6VZOfcj/VvcGy0+mzxpTlsh8gy73+uyciNXq26Ew7IlLo5GFpbTU3ku1yxmh
+M4SJNvEbJ0qt3L/smCNv3GgihNUz`
+
+## Notification parameter
+The mobile App should be able to configure if the notifications use sound or not.
+
 Proposal:
 ```
 {
