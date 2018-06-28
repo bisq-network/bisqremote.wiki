@@ -71,14 +71,14 @@ The payload consists of three parts:
 1. the encrypted message
 
 The encrypted message encodes a JSON string the describes the following object (in pseudo-code):
-`class BisqNotificationObject {
-    String timestampEvent
-    String transactionID
-    String title
-    String message
-    String notificationType
-    String actionRequired
-    int version
+`class BisqNotificationObject {  
+    String timestampEvent  
+    String transactionID  
+    String title  
+    String message  
+    String notificationType  
+    String actionRequired  
+    int version  
 }`
 
 Example of the payload:
