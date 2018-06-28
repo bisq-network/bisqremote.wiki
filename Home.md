@@ -6,12 +6,11 @@ This Bisq proposal aims at providing a iOS and Android App that can receive noti
 
 ## Architecture
 ![#](https://placehold.it/15/FFA500/000000?text=+) Note: Version 1 only supports iOS and the Apple Push Notification Service. The architecture needs to be revised for version 2 for Android and non-Apple push notifications.
-<img width="671" alt="architecture" src="https://user-images.githubusercontent.com/5642225/41335846-88423878-6eea-11e8-9d36-941bf938537d.png">
+<img width="693" alt="architecture" src="https://user-images.githubusercontent.com/5642225/42046079-59fafaa8-7afd-11e8-92c1-e808640c7eca.png">
 *Figure 1: Data flow for the Bisq remote App In phase 1, using the iOS notification service. The notifications are sent from the Bisq desktop app to a Bisq notification node that acts as proxy to the Apple Push Notification Service.([modify](https://docs.google.com/document/d/1sjTf_mmy9xm25ATLRe5wajAOY4d0n-OpqzQvdviyO8o))*
 
 ## Signal flow - initial setup
-<img width="772" alt="screen shot 2018-06-13 at 09 35 22" src="https://user-images.githubusercontent.com/5642225/41336651-2de1fb22-6eed-11e8-9a15-65c3e96007c0.png">
-
+<img width="632" alt="setup" src="https://user-images.githubusercontent.com/5642225/42046075-57ddeb2c-7afd-11e8-9f99-45c16cd20aaa.png">
 *Figure 2: signal from during setup and first use ([modify](https://docs.google.com/document/d/1sjTf_mmy9xm25ATLRe5wajAOY4d0n-OpqzQvdviyO8o))*
 
 Steps:
@@ -27,8 +26,7 @@ Steps:
    a. Use his phone to send an email to himself with the Apple token, receive the email on his computer and copy/paste it into Bisq
 
 ## Signal flow - Notification
-<img width="773" alt="screen shot 2018-06-13 at 09 35 16" src="https://user-images.githubusercontent.com/5642225/41336675-3953cb34-6eed-11e8-9815-520449b6ab2c.png">
-
+<img width="602" alt="notification" src="https://user-images.githubusercontent.com/5642225/42046068-54f9ddda-7afd-11e8-9746-a305c9dac3f3.png">
 *Figure 3: signal from during usage - sending a notification from the desktop app to the phone ([modify](https://docs.google.com/document/d/1sjTf_mmy9xm25ATLRe5wajAOY4d0n-OpqzQvdviyO8o))*
 
 Steps:
