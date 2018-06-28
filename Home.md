@@ -17,7 +17,7 @@ The registration of the phone should be as easy as possible. An encryption key a
 *Figure 2: signal from during setup([modify image](https://docs.google.com/document/d/1sjTf_mmy9xm25ATLRe5wajAOY4d0n-OpqzQvdviyO8o))*
 
 Steps:
-1. The mobile App registers with the Apple or Google notification service and receives a notification token. This happens in the background without any user interaction.
+1. The mobile App registers with the Apple or Google notification service and receives a notification token. This happens in the background without any user interaction. At this moment, the mobile app also creates the encryption key.
 1. The App instructs the user to start the Bisq desktop app and open the the menu item “Bisq remote” (*This is currently not implemented in the Bisq desktop app*).
 1. The user registers the phone with the Bisq desktop app by transferring the key and the token.
     * Method 1: A QR code with the Bisq Phone ID is created on the phone and scanned by the camera of the computer
