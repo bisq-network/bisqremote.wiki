@@ -2,7 +2,7 @@
 
 ## Introduction
 Bisq users with an open trade need to keep Bisq running on their computer, but might be afk.
-This Bisq proposal aims at providing a iOS and Android App that can receive notifications from the Bisq desktop app. In the first version, the mobile iOA and Android Apps only receive notifications. In a later version the mobile apps might also remotely control the users' Bisq desktop app.
+This Bisq proposal aims at providing a iOS and Android App that can receive notifications from the Bisq desktop app. In the first version, the mobile iOS and Android Apps only receive notifications. In a later version the mobile apps might also remotely control the users' Bisq desktop app.
 The first version uses push notifications that do not require that the mobile is running.
 
 ## Architecture
@@ -35,9 +35,13 @@ The Bisq Phone ID consists of three parts which are separated by the "|" charact
 
 Example:
 ```
-BisqPhoneAndroid|f89e5160b3634ee6b51995e06af3e33e|cEcb7vlj_SE:APA91bFYGqp_wsNv1OLHE3AeqUySkdUiNeuPv5yFmgGuOWqEMVycQrwPom8oq1iFNPbp7raLbPxC4cxW99yFmhH8fieyM2kXCyQxAG_y73hBha-TgtwR9r3MpQ852fljTVjw6zlOLD8t6UfhQkx81lvhyaSLe2Q
+BisqPhoneAndroid|
+f89e5160b3634ee6b51995e06af3e33e|
+cEcb7vlj_SE:APA91bFYGqp_wsNv1OLHE3AeqUySkdUiNeuPv5yF
+mgGuOWqEMVycQrwPom8oq1iFNPbp7raLbPxC4cxW99yFmhH8fiey
+M2kXCyQxAG_y73hBha-TgtwR9r3MpQ852fljTVjw6zlOLD8t6Ufh
+Qkx81lvhyaSLe2Q
 ```
-
 
 ## Signal flow - Notification
 <img width="606" alt="notification" src="https://user-images.githubusercontent.com/5642225/42054984-2189670e-7b16-11e8-98b2-a1b4e1a23fdb.png">
@@ -89,10 +93,13 @@ class BisqNotificationObject {
 
 Example of the payload:
 ```
-BisqMessageiOS|906aabd2d32f40d0|0msuhNaWOSpIxL4/64kS8qjTc+tqmZ1wH9HLtfAUc4xNOZRVFAPXJQ9gNoSfyZHN4oGbaefnjj6y
-m730d8hxkKXQB9F9vfmbtZk91Qr8R+Qgu4AwzXMD39APacIIUXbsLnej0B461DQLcFnJA7kIhitE
-Zov991Mhjo4CEnuA6VZOfcj/VvcGy0+mzxpTlsh8gy73+uyciNXq26Ew7IlLo5GFpbTU3ku1yxmh
-M4SJNvEbJ0qt3L/smCNv3GgihNUz
+BisqMessageiOS|
+906aabd2d32f40d0|
+0msuhNaWOSpIxL4/64kS8qjTc+tqmZ1wH9HLtfAUc4xNOZRVFAPX
+JQ9gNoSfyZHN4oGbaefnjj6ym730d8hxkKXQB9F9vfmbtZk91Qr8
+R+Qgu4AwzXMD39APacIIUXbsLnej0B461DQLcFnJA7kIhitEZov9
+91Mhjo4CEnuA6VZOfcj/VvcGy0+mzxpTlsh8gy73+uyciNXq26Ew
+7IlLo5GFpbTU3ku1yxmhM4SJNvEbJ0qt3L/smCNv3GgihNUz
 ```
 
 
