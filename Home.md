@@ -36,7 +36,7 @@ Example:
 `BisqPhoneAndroid|f89e5160b3634ee6b51995e06af3e33e|cEcb7vlj_SE:APA91bFYGqp_wsNv1OLHE3AeqUySkdUiNeuPv5yFmgGuOWqEMVycQrwPom8oq1iFNPbp7raLbPxC4cxW99yFmhH8fieyM2kXCyQxAG_y73hBha-TgtwR9r3MpQ852fljTVjw6zlOLD8t6UfhQkx81lvhyaSLe2Q`
 
 ## Signal flow - Notification
-<img width="602" alt="notification" src="https://user-images.githubusercontent.com/5642225/42046068-54f9ddda-7afd-11e8-9746-a305c9dac3f3.png">
+<img width="606" alt="notification" src="https://user-images.githubusercontent.com/5642225/42054984-2189670e-7b16-11e8-98b2-a1b4e1a23fdb.png">
 
 *Figure 3: signal from during usage - sending a notification from the desktop app to the phone ([modify image](https://docs.google.com/document/d/1sjTf_mmy9xm25ATLRe5wajAOY4d0n-OpqzQvdviyO8o))*
 
