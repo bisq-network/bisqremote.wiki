@@ -5,9 +5,9 @@ Bisq users with an open trade need to keep Bisq running on their computer, but m
 This Bisq proposal aims at providing a iOS and Android App that can receive notifications from the Bisq desktop app. The mobile Apps are not designed to ever evolve into a full Bisq node, but should rather serve as a remote control to the user's one Bisq node, which runs on his own computer.
 
 ## Architecture
-![#](https://placehold.it/15/FFA500/000000?text=+) Note: Version 1 only supports iOS and the Apple Push Notification Service. The architecture needs to be revised for version 2 for Android and non-Apple push notifications.
+![#](https://placehold.it/15/FFA500/000000?text=+) Note: Version 1 only supports iOS and Android Push Notification Service. The architecture needs to be revised for version 2 (notifications over Tor).
 <img width="693" alt="architecture" src="https://user-images.githubusercontent.com/5642225/42046079-59fafaa8-7afd-11e8-92c1-e808640c7eca.png">
-*Figure 1: Data flow for the Bisq remote App In phase 1, using the iOS notification service. The notifications are sent from the Bisq desktop app to a Bisq notification node that acts as proxy to the Apple Push Notification Service.([modify](https://docs.google.com/document/d/1sjTf_mmy9xm25ATLRe5wajAOY4d0n-OpqzQvdviyO8o))*
+*Figure 1: Data flow for the Bisq remote App In phase 1, using the Apple or Google push notification service. The notifications are sent from the Bisq desktop app to a Bisq notification node that acts as proxy to the Apple/Google Push Notification Service.([modify](https://docs.google.com/document/d/1sjTf_mmy9xm25ATLRe5wajAOY4d0n-OpqzQvdviyO8o))*
 
 ## Signal flow - initial setup
 <img width="632" alt="setup" src="https://user-images.githubusercontent.com/5642225/42046075-57ddeb2c-7afd-11e8-9f99-45c16cd20aaa.png">
