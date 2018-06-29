@@ -116,6 +116,9 @@ TRADE_ACCEPTED | ...
 The two mobile Apps and the Bisq notification node are open source, using the [AGPL license](https://en.wikipedia.org/wiki/GNU_Affero_General_Public_License).
 A user that wants to compile and run the mobile Apps himself and receive notifications, would need to set up hos own Bisq notification node, because he needs the certifications files from Apple / Google.
 
+## Specification of mobile Apps
+can be found [here](https://github.com/joachimneumann/bisqremote/wiki/Specification-of-mobile-Apps)
+
 ## Roadmap 
 ### Version 1
 * Simple Notifications using the Push notifications
