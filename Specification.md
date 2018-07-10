@@ -113,11 +113,11 @@ The mobile App should be able to configure if the notifications use sound or not
 
 
 ## List of valid values for the field notificationType:
-Namer | Text displayed in the Bisq remote App
+Namer | Example | What happens in the phone
 ------------ | -------------
-OFFER_ACCEPTED | Your offer has been accepted on May 27 at 18:32 Amount: 300 Euro
-TRADE_COMPLETE | Your trade has been completed on May 27 at 18:32
-TRADE_ACCEPTED | ...
+SETUP_CONFIRMATION       | End of setup procedure | notification sound, list of notifications is displayed.
+SELETE_ALL_NOTIFICATIONS | all notifications are deleted | Empty list
+TRADE_ACCEPTED | Your offer has been accepted on May 27 at 18:32 Amount: 300 Euro | notification is displayed
 
 ## Open Source and replicating the functionality
 The two mobile Apps and the Bisq notification node are open source, using the [AGPL license](https://en.wikipedia.org/wiki/GNU_Affero_General_Public_License).
