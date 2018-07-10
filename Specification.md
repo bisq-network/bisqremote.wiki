@@ -117,7 +117,7 @@ The mobile App should be able to configure if the notifications use sound or not
 | Type  | example message| What happens in the phone | 
 | ------------- | ------------- | ------------- |
 | SETUP_CONFIRMATION  | (no message) | setup terminated |
-| DELETE_ALL  | (no message)  | all settings and notifications are erased |
+| ERASE  | (no message)  | erases all settings and and all notifications |
 | TRADE  | Your offer has been accepted  | normal notification |
 | DISPUTE  | Your bank transfer did not arrive  | Warning notification |
 | FINANCIAL  | An offer over x $ has been made  | financial notification |
