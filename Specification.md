@@ -116,11 +116,12 @@ The mobile App should be able to configure if the notifications use sound or not
 
 | Type  | example message| What happens in the phone | 
 | ------------- | ------------- | ------------- |
-| SETUP_CONFIRMATION  | (no message) | setup terminated |
-| ERASE  | (no message)  | erases all settings and and all notifications |
-| TRADE  | Your offer has been accepted  | normal notification |
+| TRADE  | Your offer has been accepted / trade completed, etc.  | normal notification |
 | DISPUTE  | Your bank transfer did not arrive  | Warning notification |
 | FINANCIAL  | An offer over x $ has been made  | financial notification |
+| SETUP_CONFIRMATION  | (no message) | setup terminated |
+| ERASE  | (no message)  | erases all settings and and all notifications |
+
 
 ## Open Source and replicating the functionality
 The two mobile Apps and the Bisq notification node are open source, using the [AGPL license](https://en.wikipedia.org/wiki/GNU_Affero_General_Public_License).
