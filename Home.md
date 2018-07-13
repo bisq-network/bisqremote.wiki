@@ -1,1 +1,4 @@
-Welcome to the bisqremote wiki!
+* [Specification](https://github.com/joachimneumann/bisqremote/wiki/Specification)
+* [Screenshots iOS](https://github.com/joachimneumann/bisqremote/wiki/Screenshots-iOS)
+
+
