@@ -109,8 +109,10 @@ R+Qgu4AwzXMD39APacIIUXbsLnej0B461DQLcFnJA7kIhitEZov9
 ```
 
 ## Notification parameter
-The mobile App should be able to configure if the notifications use sound or not.
+The Bisq Desktop allows to configure if the notifications sound an alarm when a notification arrived while the mobile app is in background.
 
+## Badge
+The red badge on the app icon -- e.g., (1) -- is a bit complicated. The correct design is to send the badge number with the notification. However, this requires the Bisq notification server to count and manage the number of unread notifications. Instead the mobile app sets the badge number. As a side-effect the badge number is not increased by iOS when the mobile app receives a notification while being in background.
 
 ## List of valid values for the field notificationType:
 
