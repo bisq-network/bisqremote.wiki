@@ -22,7 +22,7 @@ Steps:
 1. The App instructs the user to start the Bisq desktop app and open the the menu item “Bisq remote” (*This is currently not implemented in the Bisq desktop app*).
 1. The user registers the phone with the Bisq desktop app by transferring the key and the token.
     * Method 1: A QR code with the Pairing token is created on the phone and scanned by the camera of the computer
-    * Method 2: The user sends an email with the Pairing token from his phone to himself. On the computer he copies the Bisq Phone ID into the Bisq desktop app.  
+    * Method 2: The user sends an email with the Pairing token from his phone to himself. On the computer he copies the Pairing token into the Bisq desktop app.  
 When the Pairing token is valid in the Bisq desktop app, a confirmation notification is automatically sent to the phone. No further user interaction is needed for the setup / registration
 1. Bisq should allow the user to
     * Add a new phone. 
@@ -61,7 +61,7 @@ Steps:
 ## Apple Push Notification Service 
 The [Apple Push Notification Service](https://developer.apple.com/notifications/) has the advantage that the notifications reach the iOS device even if the Bisq remote App is not currently running. This convenience comes at the price that Apple knows when Bisq related notification are sent to the Bisq user. However, since the notifications are encrypted, Apple does not know the content of the message. The maximum notification payload size is 4 kilobytes (HTTP/2 API).
 
-The Bisq Phone ID contains a magic that allows distinguished between the production and development server:  
+The pairing token contains a magic that allows distinguished between the production and development server:  
 ```
 BisqPhoneiOS    --> api.push.apple.com  
 BisqPhoneiOSDev --> api.development.push.apple.com  
